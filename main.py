@@ -66,7 +66,7 @@ async def post_init(application: Application) -> None:
 
     # Start the polling monitor.  monitor.start() registers the task in a
     # module-level set so it is never garbage-collected mid-run.
-    monitor.start(application.bot)
+    await monitor.start(application.bot)
     logger.info("Background join-request monitor started (polling every %ds).", monitor.POLL_INTERVAL)
 
 
